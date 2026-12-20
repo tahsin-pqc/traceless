@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACELESS | ترايسلس</title>
+<meta name="description" content="حزمة أدلة ومسار إزالة للمحتوى المنشور بدون إذنك. كل حاجة في المتصفح، مفيش رفع لأي سيرفر.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0C0F'/><path d='M9 16.5l4.5 4.5L23 11' stroke='%235EEAD4' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  --ink:#0A0C0F; --panel:#12151A; --panel2:#171B21; --line:#242B34;
+  --text:#E9EDF2; --muted:#98A2AE; --accent:#5EEAD4; --accent-ink:#062521;
+  --warn:#FBBF24; --danger:#F87171; --ok:#4ADE80;
+  --radius:14px; --max:980px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic","Tahoma",sans-serif;
+  line-height:1.6; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(94,234,212,.3)}
+a:hover{border-bottom-color:var(--accent)}
+h1,h2,h3{line-height:1.25; margin:0}
+p{margin:0 0 12px}
+small{color:var(--muted)}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+header.top{border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(10,12,15,.92); backdrop-filter:blur(8px); z-index:20}
+.topin{display:flex; align-items:center; gap:14px; padding:12px 0}
+.brand{display:flex; align-items:baseline; gap:10px; font-weight:700; letter-spacing:.14em; font-size:15px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); display:inline-block}
+.brand-ar{color:var(--muted); letter-spacing:0; font-size:14px; font-weight:600}
+.spacer{flex:1}
+.langbtn{background:transparent; color:var(--text); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; font-family:inherit}
+.langbtn:hover{border-color:var(--accent); color:var(--accent)}
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(26px,4.6vw,40px); letter-spacing:-.01em; margin-bottom:10px}
+.hero .sub{color:var(--muted); font-size:clamp(15px,2vw,17px); max-width:62ch}
+.tagline{margin-top:16px; color:var(--accent); font-size:14px; letter-spacing:.02em}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin:18px 0}
+.card.soft{background:var(--panel2)}
+.step{display:flex; gap:12px; align-items:flex-start; margin-bottom:14px}
+.num{flex:0 0 26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center}
+.step h2{font-size:18px}
+label.fld{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
+input[type=url],input[type=text],select,textarea{
+  width:100%; background:#0D1014; color:var(--text); border:1px solid var(--line);
+  border-radius:10px; padding:11px 12px; font-family:inherit; font-size:15px;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(94,234,212,.35); outline-offset:1px; border-color:var(--accent)}
+textarea{min-height:150px; resize:vertical; font-size:13.5px; line-height:1.55}
+.row{display:flex; gap:12px; flex-wrap:wrap}
+.row>*{flex:1 1 220px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 2px}
+.chip{background:#0D1014; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:9px 14px; font-size:14px; cursor:pointer; font-family:inherit}
+.chip[aria-pressed=true]{background:rgba(94,234,212,.12); border-color:var(--accent); color:var(--accent)}
+.chip.danger[aria-pressed=true]{background:rgba(248,113,113,.12); border-color:var(--danger); color:#FCA5A5}
+.btn{background:var(--accent); color:var(--accent-ink); border:none; border-radius:10px; padding:11px 18px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line); font-weight:500}
+.btn.ghost:hover{border-color:var(--accent); color:var(--accent)}
+.btn.small{padding:7px 12px; font-size:13px}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+.tag{display:inline-block; font-size:11.5px; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+.tag.ok{border-color:rgba(74,222,128,.4); color:#86EFAC}
+.tag.warn{border-color:rgba(251,191,36,.4); color:var(--warn)}
+.filelist{list-style:none; padding:0; margin:10px 0 0}
+.filelist li{background:#0D1014; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:13px}
+.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--accent); word-break:break-all; display:block; margin-top:4px}
+.notice{background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.35); border-radius:12px; padding:14px 16px; margin:14px 0}
+.notice.stop{background:rgba(248,113,113,.08); border-color:rgba(248,113,113,.4)}
+.notice h3{font-size:15px; margin-bottom:6px}
+.quiet{color:var(--muted); font-size:13.5px}
+ol.steps{margin:8px 0 0; padding-inline-start:20px}
+ol.steps li{margin-bottom:7px}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13.5px; margin:10px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0; word-break:break-word}
+footer{border-top:1px solid var(--line); margin-top:36px; padding:22px 0 40px; color:var(--muted); font-size:13px}
+footer a{color:var(--muted); border-bottom-color:var(--line)}
+footer a:hover{color:var(--accent)}
+.hidden{display:none !important}
+.pill{font-size:11.5px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin-inline-start:6px}
+@media (max-width:560px){
+  .hero{padding-top:28px}
+  .card{padding:16px}
+  .brand{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <div class="brand"><span class="dot"></span>TRACELESS<span class="brand-ar">ترايسلس</span></div>
+    <div class="spacer"></div>
+    <button class="langbtn" id="langbtn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer>
+  <div class="wrap">
+    <p id="footline"></p>
+  </div>
+</footer>
+<script>
+const S = {
+ar: {
+  tagline: "وجهك ملكك. بياناتك ملكك. وقرار نشرها ملكك.",
+  heroTitle: "حزمة أدلة ومسار إزالة، في دقيقة.",
+  heroSub: "تلزق لينك المحتوى أو ترفع لقطة. تطلعلك حزمة أدلة بتقول إيه اللي بتثبته بالظبط وإيه اللي لأ، وبعدها المسار الصح للإزالة ونص الرسالة جاهز بالعربي والإنجليزي. كل حاجة بتحصل في المتصفح، ومفيش أي حاجة بتترفع على سيرفر.",
+  s1Title: "إيه اللي حصل؟",
+  s1Hint: "اختار النوع الصح. المسار بيختلف خالص لو المحتوى حميمي.",
+  cases: { intimate:"صور أو فيديو حميمي", personal:"معلومات شخصية منشورة", impersonation:"حساب أو محتوى منتحل", copyright:"محتوى أنا صاحبه", threat:"تهديد بنشر حاجة" },
+  s2Title: "فين المحتوى؟",
+  s2Hint: "اللينك أهم حاجة. لو المنصة معروفة من اللينك هنختارها لوحدنا.",
+  urlLabel: "لينك المحتوى",
+  platformLabel: "المنصة",
+  auto: "تلقائي من اللينك",
+  s3Title: "حزمة الأدلة",
+  s3Hint: "ارفع اللقطة أو الملف الأصلي لو معاك. الهاش بيتحسب في المتصفح، والملف نفسه مابيسيبش جهازك.",
+  uploadLabel: "اختار ملف أو لقطة",
+  noFiles: "مفيش ملفات لسه.",
+  proveTitle: "الحزمة دي بتثبت",
+  proveBody: "إن الملف اللي رفعته كان بالشكل ده بالظبط على الجهاز ده في الوقت المكتوب. الهاش (SHA-256) محسوب في متصفحك، والملف ماترفعش على أي سيرفر. وبتسجّل إنك في الوقت ده كنت شايف اللينك ده.",
+  notProveTitle: "ومش بتثبت",
+  notProve: [
+    "إن الصفحة كانت فعلاً بتعرض المحتوى. احنا مابنفتحش اللينك ومابنعملش نسخة من الصفحة.",
+    "إن الملف اللي عندك هو نفسه اللي على المنصة. الهاش بيغطي نسختك انت.",
+    "مين اللي نشر المحتوى.",
+    "إن المنصة هتقبل الطلب أو هتشيل المحتوى.",
+    "إن دي حجة قانونية معتمدة أو ختم وقت موثوق. دي حزمة إنت عملتها بنفسك."
+  ],
+  downloadPack: "نزّل الحزمة",
+  packNote: "بتنزل ملف HTML بيتفتح على أي جهاز وفيه كل اللي فوق، ومعاه اللقطات اللي رفعتها.",
+  s4Title: "المسار والرسالة",
+  s4Hint: "ده الفورم الصح للمنصة دي، وآخر مرة اتأكدنا إنه بيفتح.",
+  verifiedOn: "آخر تحقق",
+  needsAccount: "بيحتاج حساب",
+  noAccount: "مش بيحتاج حساب",
+  openForm: "افتح الفورم",
+  noticeTitle: "نص جاهز للنسخ",
+  copy: "انسخ",
+  copied: "اتنسخ",
+  intimateTitle: "المحتوى الحميمي له طريق مختلف، وبيبدأ هنا",
+  intimateBody: "ماترفعش الصورة هنا. StopNCII.org بيبني بصمة (هاش) للصورة على جهازك وبيبعت البصمة بس، والصورة نفسها مابتسيبش جهازك.",
+  intimateCta: "افتح StopNCII.org",
+  minorTitle: "لو المحتوى بتاع حد أقل من 18 سنة",
+  minorBody: "استخدم Take It Down من NCMEC. الخدمة دي مخصصة لصور القُصّر ومجانية.",
+  minorCta: "افتح Take It Down",
+  stopPartnerTitle: "مين بيستقبل البصمة؟",
+  stopPartnerBody: "شركاء StopNCII المعلنين على موقعهم يوم 20 ديسمبر 2026: X، Bluesky، VivaStreet، F2F، Boxed. يعني المنصات التانية زي إنستجرام وتيك توك لازم تبلّغها من الفورم بتاعها. راجع صفحة الشركاء قبل ما تعتمد على ده، القائمة بتتغير.",
+  footline: "ترايسلس شغال كله في متصفحك. مفيش تحليلات، مفيش تتبع، ومفيش أي حاجة بتترفع على سيرفر. اقفل التاب وكل حاجة بتتمسح.",
+  limitsLink: "إيه اللي المنتج ده مابيعملوش",
+  backHome: "رجوع للأداة",
+  emailLabel: "إيميل للتواصل (اختياري، بيتحط في الرسالة)",
+  nameLabel: "اسمك (اختياري)",
+  yourName: "اسمك",
+  templateSwitch: "نوع الرسالة",
+  tplPrivacy: "طلب إزالة محتوى",
+  tplCopyright: "إشعار حقوق نشر",
+  tplImpersonation: "إبلاغ انتحال شخصية"
+},
+en: {
+  tagline: "Your face is yours. Your data is yours. The decision to publish is yours.",
+  heroTitle: "An evidence pack and a removal route, in a minute.",
+  heroSub: "Paste the link or upload a screenshot. You get an evidence pack that says exactly what it proves and what it does not, then the right removal route and a ready notice in Arabic and English. Everything runs in your browser and nothing is uploaded to a server.",
+  s1Title: "What happened?",
+  s1Hint: "Pick the right type. The route is very different for intimate content.",
+  cases: { intimate:"Intimate image or video", personal:"Personal information published", impersonation:"Fake account or impersonation", copyright:"Content I own", threat:"A threat to publish" },
+  s2Title: "Where is it?",
+  s2Hint: "The link matters most. If the platform is in the link we pick it for you.",
+  urlLabel: "Content link",
+  platformLabel: "Platform",
+  auto: "Auto from the link",
+  s3Title: "Evidence pack",
+  s3Hint: "Add the screenshot or the original file if you have it. The hash is computed in your browser and the file never leaves your device.",
+  uploadLabel: "Choose a file or screenshot",
+  noFiles: "No files yet.",
+  proveTitle: "What this pack proves",
+  proveBody: "That the file you uploaded existed in exactly this form on this device at the time recorded. The SHA-256 hash was computed in your browser and the file was never uploaded to a server. It also records that you saw this link at that time.",
+  notProveTitle: "What it does not prove",
+  notProve: [
+    "That the page actually showed the content. We do not open the link and we do not capture the page.",
+    "That your file is the same file the platform serves. The hash covers your copy.",
+    "Who published the content.",
+    "That the platform will accept the request or remove the content.",
+    "That this is a certified legal exhibit or a trusted timestamp. It is a record you made yourself."
+  ],
+  downloadPack: "Download the pack",
+  packNote: "Downloads an HTML file that opens on any device, with everything above plus the screenshots you added.",
+  s4Title: "Route and notice",
+  s4Hint: "This is the right form for this platform, and the last time we confirmed it loads.",
+  verifiedOn: "Last checked",
+  needsAccount: "Needs an account",
+  noAccount: "No account needed",
+  openForm: "Open the form",
+  noticeTitle: "Ready-to-send notice",
+  copy: "Copy",
+  copied: "Copied",
+  intimateTitle: "Intimate content has a different route, and it starts here",
+  intimateBody: "Do not upload the image here. StopNCII.org builds a hash of the image on your device and sends only the hash. The image itself never leaves your device.",
+  intimateCta: "Open StopNCII.org",
+  minorTitle: "If the person is under 18",
+  minorBody: "Use Take It Down from NCMEC. It is built for images of minors and it is free.",
+  minorCta: "Open Take It Down",
+  stopPartnerTitle: "Who receives the hash",
+  stopPartnerBody: "StopNCII partners listed on their site on 20 December 2026: X, Bluesky, VivaStreet, F2F, Boxed. Other platforms such as Instagram and TikTok have to be reported through their own forms. Check the partners page before relying on this, the list changes.",
+  footline: "TRACELESS runs entirely in your browser. No analytics, no tracking, nothing uploaded to a server. Close the tab and it is gone.",
+  limitsLink: "What this product does not do",
+  backHome: "Back to the tool",
+  emailLabel: "Contact email (optional, goes into the notice)",
+  nameLabel: "Your name (optional)",
+  yourName: "Your name",
+  templateSwitch: "Notice type",
+  tplPrivacy: "Content removal request",
+  tplCopyright: "Copyright notice",
+  tplImpersonation: "Impersonation report"
+}
+};
+const PLATFORMS = [
+ {id:"instagram", ar:"إنستجرام", en:"Instagram", hosts:["instagram.com","instagr.am"], route:"meta"},
+ {id:"facebook", ar:"فيسبوك", en:"Facebook", hosts:["facebook.com","fb.com","fb.watch"], route:"meta"},
+ {id:"tiktok", ar:"تيك توك", en:"TikTok", hosts:["tiktok.com"], route:"tiktok"},
+ {id:"x", ar:"إكس (تويتر)", en:"X (Twitter)", hosts:["x.com","twitter.com","t.co"], route:"x"},
+ {id:"youtube", ar:"يوتيوب", en:"YouTube", hosts:["youtube.com","youtu.be"], route:"youtube"},
+ {id:"telegram", ar:"تيليجرام", en:"Telegram", hosts:["t.me","telegram.me","telegram.org"], route:"telegram"},
+ {id:"whatsapp", ar:"واتساب", en:"WhatsApp", hosts:["wa.me","chat.whatsapp.com","whatsapp.com"], route:"whatsapp"},
+ {id:"reddit", ar:"ريديت", en:"Reddit", hosts:["reddit.com","redd.it"], route:"reddit"},
+ {id:"snapchat", ar:"سناب شات", en:"Snapchat", hosts:["snapchat.com"], route:"snapchat"},
+ {id:"linkedin", ar:"لينكدإن", en:"LinkedIn", hosts:["linkedin.com","lnkd.in"], route:"linkedin"},
+ {id:"pinterest", ar:"بنترست", en:"Pinterest", hosts:["pinterest.com","pin.it"], route:"pinterest"},
+ {id:"pornhub", ar:"Pornhub", en:"Pornhub", hosts:["pornhub.com"], route:"pornhub"},
+ {id:"google", ar:"بحث جوجل", en:"Google Search", hosts:["google.com","google.com.eg","google.co.uk"], route:"google"},
+ {id:"bing", ar:"بحث بينج", en:"Bing Search", hosts:["bing.com"], route:"bing"},
+ {id:"other", ar:"موقع تاني", en:"Another site", hosts:[], route:"other"}
+];
+
+const ROUTES = {
+meta: {
+  ar:"ميتا: فيسبوك، إنستجرام، ثريدز", en:"Meta: Facebook, Instagram, Threads",
+  url:"https://www.meta.com/help/policies/1437976901029950/",
+  urlLabel:{ar:"صفحة ميتا الرسمية عن الإبلاغ عن المحتوى الحميمي", en:"Meta official NCII reporting page"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["افتح المحتوى نفسه في التطبيق أو على الويب.","دوس على النقط التلاتة (⋯) واختار إبلاغ.","اختار السبب: محتوى جنسي غير مرغوب، أو انتحال شخصية، أو معلومات خاصة.","الفورم المتخصص بتاع ميتا للمحتوى الحميمي متاح لمقيمي أمريكا بس حسب صفحتهم. بره أمريكا، الإبلاغ من جوه التطبيق هو الطريق، وأحيانًا بيوصلك لينك فورم بعد الإبلاغ."],
+    en:["Open the content itself in the app or on the web.","Tap the three dots (⋯) and choose Report.","Pick the reason: non-consensual intimate content, impersonation, or private information.","Meta's specialised NCII form is for US residents only, per their page. Outside the US, reporting inside the app is the route, and it sometimes gives you a form link afterwards."]
+  },
+  note:{ar:"الإبلاغ من جوه التطبيق بيشتغل عالميًا. الفورم المتخصص لأمريكا بس.", en:"In-app reporting works worldwide. The specialised form is US only."}
+},
+tiktok: {
+  ar:"تيك توك", en:"TikTok",
+  url:"https://www.tiktok.com/legal/report/privacy",
+  urlLabel:{ar:"بوابة الإبلاغ في تيك توك", en:"TikTok reporting portal"},
+  verified:"2026-12-20", needsAccount:false, tpl:"privacy",
+  steps:{
+    ar:["افتح البوابة من اللينك، واختار \"أنا بعاني من تنمر أو مضايقة\" أو \"أبلغ عن محتوى غير لائق\" حسب حالتك.","البوابة بتغطي العُري والمحتوى الجنسي وانتحال الشخصية وحقوق الملكية.","لو المحتوى حميمي، اختار مسار الصور الحميمية مش مسار المحتوى العادي.","من جوه التطبيق: اضغط مطول على الفيديو، اختار إبلاغ، وبعدين المحتوى الحميمي أو المعلومات الخاصة."],
+    en:["Open the portal and choose the option that fits: harassment, or reporting inappropriate content.","The portal covers nudity and sexual content, impersonation, and intellectual property.","For intimate content, choose the intimate-imagery path rather than the general report.","In the app: long-press the video, choose Report, then intimate content or private information."]
+  },
+  note:{ar:"البوابة بترجّعك لنموذج حسب اختيارك، فاختار بدقة.", en:"The portal routes you to a different form per choice, so choose precisely."}
+},
+x: {
+  ar:"إكس (تويتر)", en:"X (Twitter)",
+  url:"https://help.x.com/en/forms",
+  urlLabel:{ar:"نماذج مساعدة إكس", en:"X help forms"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["من البوست: دوس على ⋯ واختار Report.","اختار \"Private information\" لو فيه بيانات شخصية، أو \"Non-consensual nudity\" لو المحتوى حميمي.","لو مفيش حساب، بلّغ من حساب صاحبك.","إكس من شركاء StopNCII المعلنين، فبصمة الصورة الحميمية بتوصلهم من غير ما الصورة تسيب جهازك."],
+    en:["On the post: tap ⋯ and choose Report.","Choose Private information for personal data, or Non-consensual nudity for intimate content.","Without an account, report from a trusted person's account.","X is a listed StopNCII partner, so an intimate-image hash reaches them without the image leaving your device."]
+  },
+  note:{ar:"الإبلاغ محتاج حساب. صفحات المساعدة بتفتح من غير حساب.", en:"Reporting needs an account. The help pages open without one."}
+},
+youtube: {
+  ar:"يوتيوب", en:"YouTube",
+  url:"https://support.google.com/youtube/contact/privacy_complaint",
+  urlLabel:{ar:"نموذج شكوى الخصوصية في يوتيوب", en:"YouTube privacy complaint form"},
+  verified:"2026-12-20", needsAccount:false, tpl:"privacy",
+  steps:{
+    ar:["افتح نموذج شكوى الخصوصية من اللينك.","لازم تكون متعرّف عليك بشكل واضح في الفيديو، أو الفيديو فيه بياناتك الخاصة.","لو الفيديو منسوخ من شغلك، ده إشعار حقوق مش شكوى خصوصية، فاستخدم النموذج التاني.","يوتيوب بيبعت للرافع فرصة يرد قبل الإزالة."],
+    en:["Open the privacy complaint form.","You need to be uniquely identifiable in the video, or it must contain your private information.","If the video copies your work, that is a copyright notice, not a privacy complaint.","YouTube gives the uploader a chance to respond before removal."]
+  },
+  note:{ar:"شكوى الخصوصية مش بتغطي حقوق النشر.", en:"The privacy complaint does not cover copyright."}
+},
+telegram: {
+  ar:"تيليجرام", en:"Telegram",
+  url:"https://telegram.org/faq",
+  urlLabel:{ar:"أسئلة تيليجرام: إزالة المحتوى غير القانوني", en:"Telegram FAQ: taking down illegal content"},
+  verified:"2026-12-20", needsAccount:false, tpl:"privacy",
+  steps:{
+    ar:["من جوه تيليجرام: دوس على الرسالة واختار Report، وبعدين السبب.","أو ابعت إيميل لـ abuse@telegram.org وفيه لينكات t.me للمحتوى.","لو حقوق نشر: dmca@telegram.org، وبس من صاحب الحق أو وكيله.","المجموعات والدردشات الخاصة مش بتتعالج. القنوات والمجموعات العامة بس."],
+    en:["Inside Telegram: tap the message, choose Report, then a reason.","Or email abuse@telegram.org with t.me links to the content.","For copyright: dmca@telegram.org, from the rights holder or their agent only.","Private groups and chats are not processed. Only public channels and groups."]
+  },
+  note:{ar:"تيليجرام بيقول صريح إنه مابيعالجش طلبات المجموعات الخاصة.", en:"Telegram states plainly that it does not process requests for private groups."}
+},
+whatsapp: {
+  ar:"واتساب", en:"WhatsApp",
+  url:"https://faq.whatsapp.com/",
+  urlLabel:{ar:"مركز مساعدة واتساب", en:"WhatsApp help center"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["افتح الدردشة أو الجروب، دوس على اسم جهة الاتصال، واختار الإبلاغ.","واتساب بيستقبل البلاغ ويقدر يوقف الحساب، لكنه مش بيشوف المحتوى المشفّر.","لو المحتوى منتشر في جروب، بلّغ الجروب نفسه كمان.","احتفظ بلقطات قبل ما تحظر، لأن الحظر بيمسح الدردشة من عندك."],
+    en:["Open the chat or group, tap the contact name, and choose Report.","WhatsApp receives the report and can act on the account, but cannot read encrypted content.","If it spread in a group, report the group as well.","Save screenshots before blocking, because blocking removes the chat from your side."]
+  },
+  note:{ar:"واتساب مش بيقرأ المحتوى المشفّر، فالإبلاغ بيستهدف الحساب مش الرسالة.", en:"WhatsApp cannot read encrypted content, so a report targets the account, not the message."}
+},
+reddit: {
+  ar:"ريديت", en:"Reddit",
+  url:"https://support.reddithelp.com/hc/en-us/requests/new",
+  urlLabel:{ar:"نماذج طلبات ريديت", en:"Reddit request forms"},
+  verified:"2026-12-20", needsAccount:false, tpl:"privacy",
+  steps:{
+    ar:["من البوست أو الكومنت: Report، وبعدين اختار السبب.","فورم المحتوى غير القانوني على ريديت متاح لأوروبا وبريطانيا وأستراليا والبرازيل وسنغافورة وكوريا بس، حسب صفحتهم.","لو انت بره الدول دي، استخدم الإبلاغ العادي من جوه الموقع أو صفحة الخصوصية.","لصور حميمية: ريديت مش في قائمة شركاء StopNCII المعلنة، فبلّغ من فورم ريديت نفسه."],
+    en:["On the post or comment: Report, then pick the reason.","Reddit's illegal-content form covers the EU, UK, Australia, Brazil, Singapore and Korea only, per their page.","Outside those countries, use the normal in-site report or the privacy route.","For intimate images: Reddit is not on the published StopNCII partner list, so report through Reddit's own form."]
+  },
+  note:{ar:"فورم المحتوى غير القانوني مقيّد بدول معينة.", en:"The illegal-content form is limited to certain countries."}
+},
+snapchat: {
+  ar:"سناب شات", en:"Snapchat",
+  url:"https://support.snapchat.com/",
+  urlLabel:{ar:"دعم سناب شات", en:"Snapchat support"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["من السناب نفسه: اضغط مطول، اختار الإبلاغ، وبعدين السبب.","من صفحة الدعم اختار Safety and Security.","لو الحساب منتحل، استخدم مسار انتحال الهوية مش مسار المحتوى."],
+    en:["In Snapchat: long-press, choose Report, then a reason.","From the support page choose Safety and Security.","For a fake account, use the impersonation route rather than the content route."]
+  },
+  note:{ar:"الإبلاغ الأساسي من جوه التطبيق.", en:"Primary reporting is inside the app."}
+},
+linkedin: {
+  ar:"لينكدإن", en:"LinkedIn",
+  url:"https://www.linkedin.com/help/linkedin",
+  urlLabel:{ar:"مساعدة لينكدإن", en:"LinkedIn help"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["من البوست أو البروفايل: النقط التلاتة، وبعدين Report.","اختار \"Inappropriate content\" أو \"Fake profile\" حسب الحالة.","لو الحساب منتحل شركة أو شخص، فيه مسار مخصص للانتحال."],
+    en:["On the post or profile: the three dots, then Report.","Choose Inappropriate content or Fake profile.","For a fake company or person, there is a dedicated impersonation path."]
+  },
+  note:{ar:"محتاج حساب.", en:"Needs an account."}
+},
+pinterest: {
+  ar:"بنترست", en:"Pinterest",
+  url:"https://help.pinterest.com/",
+  urlLabel:{ar:"مساعدة بنترست", en:"Pinterest help"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["افتح البين، دوس على النقط التلاتة، واختار الإبلاغ.","اختار السبب الأقرب: محتوى غير لائق، أو انتهاك خصوصية، أو حقوق نشر.","لو البين من موقع تاني، بلّغ الموقع الأصلي كمان."],
+    en:["Open the pin, tap the three dots, and choose Report.","Pick the closest reason: inappropriate content, privacy violation, or copyright.","If the pin comes from another site, report there too."]
+  },
+  note:{ar:"محتاج حساب.", en:"Needs an account."}
+},
+pornhub: {
+  ar:"Pornhub", en:"Pornhub",
+  url:"https://www.pornhub.com/content-removal",
+  urlLabel:{ar:"نموذج طلب إزالة المحتوى", en:"Content removal request form"},
+  verified:"2026-12-20", needsAccount:false, tpl:"privacy",
+  steps:{
+    ar:["افتح نموذج الإزالة من اللينك.","املأ بياناتك ولينك الفيديو، واختار إنك الشخص الظاهر في المحتوى.","لو المحتوى حميمي، ده أهم مسار وأسرع واحد على المنصة دي.","لو الفيديو فيه قاصر، بلّغ فورًا ومن غير ما تستنى، والمسار القانوني بيتحرك أسرع."],
+    en:["Open the removal form.","Fill in your details and the video link, and state that you are the person in the content.","For intimate content, this is the fastest route on this platform.","If a minor is involved, report immediately, and the legal route moves faster."]
+  },
+  note:{ar:"الصفحة بتفتح من غير حساب.", en:"The page opens without an account."}
+},
+google: {
+  ar:"بحث جوجل", en:"Google Search",
+  url:"https://myactivity.google.com/results-about-you",
+  urlLabel:{ar:"أداة Results about you", en:"Results about you"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["سجّل دخول بحسابك وافتح Results about you، وهي بتوريك نتايج فيها بياناتك الشخصية.","اطلب إزالة النتيجة اللي انت عايزها.","لو بياناتك مش ظاهرة في الأداة، استخدم نموذج طلب إزالة المحتوى الشخصي: support.google.com/websearch/troubleshooter/9685456","جوجل بتشيل النتيجة من البحث، مش من الموقع الأصلي. لازم تبلّغ الموقع كمان."],
+    en:["Sign in and open Results about you, which finds results containing your personal data.","Request removal of the result you want gone.","If your data does not appear there, use the personal content removal request: support.google.com/websearch/troubleshooter/9685456","Google removes the result from Search, not from the source site. Report the site as well."]
+  },
+  note:{ar:"الإزالة من البحث مش إزالة من الموقع.", en:"Removal from Search is not removal from the site."}
+},
+bing: {
+  ar:"بحث بينج", en:"Bing Search",
+  url:"https://www.bing.com/webmaster/tools/content-removal",
+  urlLabel:{ar:"أداة إزالة المحتوى في بينج", en:"Bing content removal tool"},
+  verified:"2026-12-20", needsAccount:true, tpl:"privacy",
+  steps:{
+    ar:["الأداة دي جزء من Bing Webmaster Tools وبتطلب حساب.","اختار نوع الطلب: محتوى شخصي أو حقوق نشر.","زي جوجل: الإزالة من نتيجة البحث مش من الموقع الأصلي."],
+    en:["The tool is part of Bing Webmaster Tools and needs an account.","Choose the request type: personal content or copyright.","As with Google: removal from the result, not from the source site."]
+  },
+  note:{ar:"بيحتاج حساب ومش بيغطي كل الحالات.", en:"Needs an account and does not cover every case."}
+},
+other: {
+  ar:"موقع تاني", en:"Another site",
+  url:"https://support.google.com/legal/troubleshooter/1114905",
+  urlLabel:{ar:"دليل جوجل لأنواع المحتوى القابلة للإزالة", en:"Google guide to reportable content"},
+  verified:"2026-12-20", needsAccount:false, tpl:"privacy",
+  steps:{
+    ar:["دوّر في فوتر الموقع على Content removal أو Report أو DMCA أو Privacy.","لو ملقيتش، دوّر على بيانات الاستضافة (WHOIS) وابعت للمستضيف، لأنه ملزم قانونيًا.","لو الموقع مش بيستجيب، بلّغ محرك البحث اللي بيوصّل له (جوجل أو بينج).","الموقع اللي بيستضيف محتوى حميمي بدون موافقة بيتعرض لمسؤولية قانونية أسرع من غيره."],
+    en:["Look in the site footer for Content removal, Report, DMCA, or Privacy.","If there is none, look up the host in WHOIS and write to the host, which carries legal obligations.","If the site ignores you, report the URL to the search engine that surfaces it.","A host serving non-consensual intimate content faces legal liability faster than most."]
+  },
+  note:{ar:"الخطوات دي عامة، لأن المواقع بتختلف.", en:"Generic steps, because sites differ."}
+}
+};
+
+const TPL = {
+privacy: {
+ ar: v => `الموضوع: طلب إزالة محتوى منشور بدون موافقتي
+
+إلى فريق السلامة والخصوصية،
+
+أنا ${v.name||"[الاسم]"}، والشخص الظاهر في المحتوى على الرابط ده:
+${v.url||"[الرابط]"}
+
+المحتوى ده اتنشر بدون موافقتي. أنا بسحب أي موافقة على نشره أو توزيعه، وأطلب إزالته نهائيًا ومنع إعادة رفعه.
+
+وقت ما رصدت المحتوى: ${v.date}
+
+معايا حزمة أدلة فيها وقت الرصد وهاش الملفات اللي عندي. الحزمة دي بتثبت إن الملف كان موجود بالشكل ده على جهازي في الوقت ده، ومش بتدّعي أكتر من كده.
+
+لو محتاجين أي إجراء إضافي مني، ابلغوني.
+
+${v.name||"[الاسم]"}
+${v.email||"[الإيميل]"}`,
+ en: v => `Subject: Request to remove content published without my consent
+
+To the safety and privacy team,
+
+I am ${v.name||"[name]"}, the person shown in the content at this link:
+${v.url||"[link]"}
+
+This content was published without my consent. I withdraw any consent to its publication or distribution, and I request that it be removed and that re-uploads be prevented.
+
+When I recorded it: ${v.date}
+
+I hold an evidence pack recording the time and the SHA-256 hashes of the files I have. It shows that those files existed in that form on my device at that time, and it claims nothing more than that.
+
+If you need anything further from me, please tell me.
+
+${v.name||"[name]"}
+${v.email||"[email]"}`,
+},
+copyright: {
+ ar: v => `الموضوع: إشعار إزالة بموجب قانون حقوق النشر (DMCA)
+
+إلى وكيل حقوق النشر المعتمد،
+
+1. أنا ${v.name||"[الاسم]"}، صاحب الحق في العمل المنشور على الرابط ده بدون إذني:
+${v.url||"[الرابط]"}
+
+2. العمل الأصلي منشور عندي، وتقدر تراجعه من خلال نفس حسابي أو بطلب مني.
+
+3. بيانات التواصل: ${v.email||"[الإيميل]"}
+
+4. عندي اعتقاد حسن النية إن استخدام العمل ده مش مصرّح بيه من صاحب الحق ولا من وكيله ولا من القانون.
+
+5. أُقر، تحت طائلة المسؤولية القانونية عن الحنث باليمين، إن المعلومات في الإشعار ده صحيحة، وإني صاحب الحق أو مفوّض بالتصرف نيابة عنه.
+
+6. التوقيع: ${v.name||"[الاسم]"}، ${v.date}
+
+ملاحظة: لو مش متأكد إنك صاحب الحق، متبعتش الإشعار ده. الإشعار الكاذب بيتعرض لمسؤولية قانونية.`,
+ en: v => `Subject: DMCA takedown notice
+
+To the designated copyright agent,
+
+1. I am ${v.name||"[name]"}, the owner of the work published at the following link without my authorisation:
+${v.url||"[link]"}
+
+2. The original work is mine and you can verify it through my account or on request.
+
+3. Contact details: ${v.email||"[email]"}
+
+4. I have a good faith belief that this use is not authorised by the copyright owner, its agent, or the law.
+
+5. I declare, under penalty of perjury, that the information in this notice is accurate and that I am the copyright owner or authorised to act on the owner's behalf.
+
+6. Signature: ${v.name||"[name]"}, ${v.date}
+
+Note: if you are not certain you hold the rights, do not send this. A false notice carries legal liability.`,
+},
+impersonation: {
+ ar: v => `الموضوع: إبلاغ عن حساب أو محتوى منتحل لي
+
+إلى فريق السلامة،
+
+فيه حساب أو محتوى بينتحل شخصيتي على الرابط ده:
+${v.url||"[الرابط]"}
+
+أنا ${v.name||"[الاسم]"}، وده مش حسابي ومش محتواي، ومفيش أي تفويض مني بيه.
+
+أطلب إزالة الحساب أو المحتوى، ولو فيه بيانات أو صور مستخدمة فيه، دي محتاجة إزالة فورية لأنها بتستخدم في انتحال.
+
+وقت الرصد: ${v.date}
+
+${v.name||"[الاسم]"}
+${v.email||"[الإيميل]"}`,
+ en: v => `Subject: Report of an account or content impersonating me
+
+To the safety team,
+
+An account or piece of content is impersonating me at this link:
+${v.url||"[link]"}
+
+I am ${v.name||"[name]"}. This is not my account and not my content, and I have authorised nothing about it.
+
+I request that the account or content be removed. Any personal data or images used in it need to go immediately, because they are being used to impersonate me.
+
+Recorded on: ${v.date}
+
+${v.name||"[name]"}
+${v.email||"[email]"}`,
+}
+};
+
+const state = { lang:"ar", caseType:null, url:"", platform:null, files:[], name:"", email:"", tpl:null, copied:false };
+
+const $ = (s,r) => (r||document).querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t = k => S[state.lang][k];
+
+function detectPlatform(u){
+  if(!u) return null;
+  let host = "";
+  try { host = new URL(u.trim()).hostname.toLowerCase().replace(/^www\./,""); }
+  catch(e){ host = (u.match(/(?:https?:\/\/)?([a-z0-9.-]+\.[a-z]{2,})/i)||[])[1] || ""; }
+  if(!host) return null;
+  for(const p of PLATFORMS){
+    if(p.hosts.some(h => host === h || host.endsWith("."+h))) return p.id;
+  }
+  return "other";
+}
+
+function nowParts(){
+  const d = new Date();
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone)||"UTC";
+  const offMin = -d.getTimezoneOffset();
+  const sign = offMin >= 0 ? "+" : "-";
+  const hh = String(Math.floor(Math.abs(offMin)/60)).padStart(2,"0");
+  const mm = String(Math.abs(offMin)%60).padStart(2,"0");
+  const local = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+
+    " "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0");
+  return {
+    local, tz, offset:"UTC"+sign+hh+":"+mm,
+    utc: d.toISOString().replace("T"," ").replace(/\..+$/," UTC"),
+    human: d.toLocaleString(state.lang==="ar"?"ar-EG":"en-GB", {dateStyle:"full", timeStyle:"long"})
+  };
+}
+
+async function sha256(file){
+  const buf = await file.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2,"0")).join("");
+}
+
+function readAsDataURL(file){
+  return new Promise((res,rej)=>{ const r = new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); });
+}
+
+async function addFiles(fileList){
+  for(const f of Array.from(fileList)){
+    const hash = await sha256(f);
+    const entry = { name:f.name, type:f.type||"unknown", size:f.size, hash, dataUrl:null };
+    if((f.type||"").startsWith("image/") && f.size <= 2*1024*1024){ entry.dataUrl = await readAsDataURL(f); }
+    state.files.push(entry);
+  }
+  render();
+}
+
+function humanSize(n){
+  if(n < 1024) return n+" B";
+  if(n < 1024*1024) return (n/1024).toFixed(1)+" KB";
+  return (n/1024/1024).toFixed(2)+" MB";
+}
+
+const THREAT_NOTE = {
+ ar:{ title:"لو فيه تهديد بنشر حاجة", body:"متدفعش ومتبعتلوش أي حاجة، والدفع مش بيوقف النشر في أغلب الحالات. احتفظ بالرسائل كلقطة فيها الوقت والتاريخ، بلّغ المنصة، وروح للشرطة. الابتزاز جريمة في مصر وفي معظم الدول، والقانون بيتحرك أسرع لما يكون فيه دليل محفوظ." },
+ en:{ title:"If someone is threatening to publish something", body:"Do not pay and do not send anything. Paying rarely stops publication. Keep the messages as screenshots with the time and date visible, report to the platform, and go to the police. Blackmail is a crime in Egypt and in most countries, and the case moves faster with preserved evidence." }
+};
+
+function render(){
+  const L = state.lang, app = $("#app");
+  document.documentElement.lang = L;
+  document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("#langbtn").textContent = L === "ar" ? "English" : "العربية";
+  $("#footline").innerHTML = esc(S[L].footline) + ' · <a href="limits.html">' + esc(S[L].limitsLink) + '</a>';
+
+  const p = state.platform ? PLATFORMS.find(x=>x.id===state.platform) : null;
+  const route = p ? ROUTES[p.route] : null;
+  let h = "";
+
+  h += '<section class="hero"><h1>'+esc(t("heroTitle"))+'</h1><p class="sub">'+esc(t("heroSub"))+'</p><p class="tagline">'+esc(t("tagline"))+'</p></section>';
+
+  h += '<section class="card"><div class="step"><span class="num">1</span><h2>'+esc(t("s1Title"))+'</h2></div>';
+  h += '<p class="quiet">'+esc(t("s1Hint"))+'</p><div class="chips">';
+  for(const c of ["intimate","personal","impersonation","copyright","threat"]){
+    h += '<button type="button" class="chip'+(c==="intimate"?" danger":"")+'" data-case="'+c+'" aria-pressed="'+(state.caseType===c)+'">'+esc(t("cases")[c])+'</button>';
+  }
+  h += '</div></section>';
+
+  if(state.caseType === "intimate"){
+    h += '<section class="card soft"><div class="notice stop"><h3>'+esc(t("intimateTitle"))+'</h3><p>'+esc(t("intimateBody"))+'</p>'
+      + '<div class="actions"><a class="btn" href="https://stopncii.org/" target="_blank" rel="noopener">'+esc(t("intimateCta"))+'</a></div></div>'
+      + '<p class="quiet"><strong>'+esc(t("stopPartnerTitle"))+':</strong> '+esc(t("stopPartnerBody"))+'</p>'
+      + '<div class="notice"><h3>'+esc(t("minorTitle"))+'</h3><p>'+esc(t("minorBody"))+'</p>'
+      + '<div class="actions"><a class="btn ghost small" href="https://takeitdown.ncmec.org/" target="_blank" rel="noopener">'+esc(t("minorCta"))+'</a></div></div>'
+      + '</section>';
+  }
+  if(state.caseType === "threat"){
+    h += '<section class="card soft"><div class="notice"><h3>'+esc(THREAT_NOTE[L].title)+'</h3><p>'+esc(THREAT_NOTE[L].body)+'</p></div></section>';
+  }
+
+  h += '<section class="card"><div class="step"><span class="num">2</span><h2>'+esc(t("s2Title"))+'</h2></div>';
+  h += '<p class="quiet">'+esc(t("s2Hint"))+'</p>';
+  h += '<div class="row"><div><label class="fld" for="url">'+esc(t("urlLabel"))+'</label>'
+     + '<input id="url" type="url" inputmode="url" placeholder="https://..." value="'+esc(state.url)+'"></div>'
+     + '<div><label class="fld" for="plat">'+esc(t("platformLabel"))+'</label><select id="plat">'
+     + '<option value="">'+esc(t("auto"))+'</option>';
+  for(const pl of PLATFORMS){ h += '<option value="'+pl.id+'"'+(state.platform===pl.id?" selected":"")+'>'+esc(pl[L])+'</option>'; }
+  h += '</select></div></div></section>';
+
+  h += '<section class="card"><div class="step"><span class="num">3</span><h2>'+esc(t("s3Title"))+'</h2></div>';
+  h += '<p class="quiet">'+esc(t("s3Hint"))+'</p>';
+  h += '<div class="row"><div><label class="fld" for="name">'+esc(t("nameLabel"))+'</label><input id="name" type="text" value="'+esc(state.name)+'"></div>'
+     + '<div><label class="fld" for="email">'+esc(t("emailLabel"))+'</label><input id="email" type="text" value="'+esc(state.email)+'"></div></div>';
+  h += '<div style="margin-top:14px"><label class="fld" for="files">'+esc(t("uploadLabel"))+'</label>'
+     + '<input id="files" type="file" multiple accept="image/*,video/*,application/pdf"></div>';
+  if(state.files.length){
+    h += '<ul class="filelist">';
+    for(let i=0;i<state.files.length;i++){
+      const f = state.files[i];
+      h += '<li><strong>'+esc(f.name)+'</strong> · '+esc(f.type)+' · '+humanSize(f.size)
+        + '<span class="hash">SHA-256: '+esc(f.hash)+'</span>'
+        + '<button type="button" class="btn ghost small" data-rm="'+i+'" style="margin-top:8px">✕</button></li>';
+    }
+    h += '</ul>';
+  } else { h += '<p class="quiet">'+esc(t("noFiles"))+'</p>'; }
+
+  h += '<div class="notice"><h3>'+esc(t("proveTitle"))+'</h3><p>'+esc(t("proveBody"))+'</p>'
+     + '<h3 style="margin-top:12px">'+esc(t("notProveTitle"))+'</h3><ul class="quiet" style="margin:6px 0 0; padding-inline-start:18px">';
+  for(const item of t("notProve")) h += '<li>'+esc(item)+'</li>';
+  h += '</ul></div>';
+  h += '<div class="actions"><button type="button" class="btn" id="dl">'+esc(t("downloadPack"))+'</button>'
+     + '<span class="quiet" style="align-self:center">'+esc(t("packNote"))+'</span></div></section>';
+
+  if(route){
+    const steps = route.steps[L];
+    h += '<section class="card soft"><div class="step"><span class="num">4</span><h2>'+esc(t("s4Title"))+': '+esc(route[L])+'</h2></div>';
+    h += '<p class="quiet">'+esc(t("s4Hint"))+'</p>';
+    h += '<ol class="steps">';
+    for(const s of steps) h += '<li>'+esc(s)+'</li>';
+    h += '</ol>';
+    h += '<div class="actions"><a class="btn" href="'+esc(route.url)+'" target="_blank" rel="noopener">'+esc(t("openForm"))+'</a>'
+       + '<span class="tag '+(route.needsAccount?"warn":"ok")+'">'+esc(route.needsAccount?t("needsAccount"):t("noAccount"))+'</span>'
+       + '<span class="tag">'+esc(t("verifiedOn"))+': '+esc(route.verified)+'</span></div>';
+    h += '<p class="quiet" style="margin-top:10px">'+esc(route.urlLabel[L])+'</p>';
+    if(route.note) h += '<p class="quiet"><strong>'+esc(L==="ar"?"ملاحظة":"Note")+':</strong> '+esc(route.note[L])+'</p>';
+    h += '<hr style="border:none;border-top:1px solid var(--line);margin:18px 0">';
+    const tplKey = state.tpl || route.tpl;
+    h += '<div class="row"><div><label class="fld" for="tpl">'+esc(t("templateSwitch"))+'</label><select id="tpl">'
+       + '<option value="privacy"'+(tplKey==="privacy"?" selected":"")+'>'+esc(t("tplPrivacy"))+'</option>'
+       + '<option value="copyright"'+(tplKey==="copyright"?" selected":"")+'>'+esc(t("tplCopyright"))+'</option>'
+       + '<option value="impersonation"'+(tplKey==="impersonation"?" selected":"")+'>'+esc(t("tplImpersonation"))+'</option>'
+       + '</select></div></div>';
+    h += '<label class="fld" style="margin-top:14px">'+esc(t("noticeTitle"))+'</label>';
+    h += '<textarea id="notice" readonly>'+esc(TPL[tplKey][L]({url:state.url, name:state.name, email:state.email, date:nowParts().human}))+'</textarea>';
+    h += '<div class="actions"><button type="button" class="btn ghost" id="copy">'+(state.copied?esc(t("copied")):esc(t("copy")))+'</button></div>';
+    h += '</section>';
+  }
+  app.innerHTML = h;
+  wire();
+}
+
+function wire(){
+  document.querySelectorAll("[data-case]").forEach(b => b.addEventListener("click", () => {
+    state.caseType = b.getAttribute("data-case"); state.tpl = null; render();
+  }));
+  const urlEl = $("#url");
+  if(urlEl){
+    urlEl.addEventListener("input", () => { state.url = urlEl.value; });
+    urlEl.addEventListener("change", () => {
+      state.url = urlEl.value;
+      const d = detectPlatform(state.url);
+      if(d && !state.manualPlatform) state.platform = d;
+      render();
+    });
+  }
+  const platEl = $("#plat");
+  if(platEl) platEl.addEventListener("change", () => {
+    state.platform = platEl.value || detectPlatform(state.url) || null;
+    state.manualPlatform = !!platEl.value;
+    render();
+  });
+  const fEl = $("#files");
+  if(fEl) fEl.addEventListener("change", e => { if(e.target.files && e.target.files.length) addFiles(e.target.files); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
+    state.files.splice(Number(b.getAttribute("data-rm")),1); render();
+  }));
+  const nameEl = $("#name"); if(nameEl){ nameEl.addEventListener("input",()=>{state.name=nameEl.value;}); nameEl.addEventListener("change",()=>render()); }
+  const emailEl = $("#email"); if(emailEl){ emailEl.addEventListener("input",()=>{state.email=emailEl.value;}); emailEl.addEventListener("change",()=>render()); }
+  const tplEl = $("#tpl"); if(tplEl) tplEl.addEventListener("change", ()=>{ state.tpl = tplEl.value; state.copied=false; render(); });
+  const dl = $("#dl"); if(dl) dl.addEventListener("click", downloadPack);
+  const cp = $("#copy");
+  if(cp) cp.addEventListener("click", async () => {
+    const ta = $("#notice");
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch(e){ ta.removeAttribute("readonly"); ta.select(); document.execCommand("copy"); ta.setAttribute("readonly",""); }
+    state.copied = true; render();
+  });
+}
+
+function buildPack(){
+  const n = nowParts();
+  const p = state.platform ? PLATFORMS.find(x=>x.id===state.platform) : null;
+  const route = p ? ROUTES[p.route] : null;
+  let rows = "";
+  rows += '<tr><th>الوقت المحلي / Local time</th><td>'+esc(n.local)+' ('+esc(n.offset)+', '+esc(n.tz)+')</td></tr>';
+  rows += '<tr><th>UTC</th><td>'+esc(n.utc)+'</td></tr>';
+  rows += '<tr><th>الرابط المسجّل / Recorded link</th><td>'+esc(state.url||"-")+'</td></tr>';
+  rows += '<tr><th>المنصة / Platform</th><td>'+esc(p? p.ar+" / "+p.en : "-")+'</td></tr>';
+  rows += '<tr><th>نوع الحالة / Case</th><td>'+esc(state.caseType? S.ar.cases[state.caseType]+" / "+S.en.cases[state.caseType] : "-")+'</td></tr>';
+  if(route) rows += '<tr><th>مسار الإزالة / Removal route</th><td>'+esc(route.ar)+' · <a href="'+esc(route.url)+'">'+esc(route.url)+'</a></td></tr>';
+
+  let files = "";
+  if(state.files.length){
+    files += '<h2>الملفات / Files</h2><table class="t">';
+    for(const f of state.files){
+      files += '<tr><th>'+esc(f.name)+'</th><td>'+esc(f.type)+' · '+humanSize(f.size)+'<br><code>SHA-256 '+esc(f.hash)+'</code></td></tr>';
+    }
+    files += '</table>';
+    const imgs = state.files.filter(f=>f.dataUrl);
+    if(imgs.length){
+      files += '<h2>اللقطات المرفقة / Attached captures</h2>';
+      for(const f of imgs){ files += '<figure><img src="'+f.dataUrl+'" alt="'+esc(f.name)+'"><figcaption>'+esc(f.name)+' · SHA-256 '+esc(f.hash)+'</figcaption></figure>'; }
+    }
+  } else {
+    files += '<h2>الملفات / Files</h2><p>مفيش ملفات مرفقة. السجل ده بيغطي الرابط والوقت بس. / No files attached. This record covers the link and the time only.</p>';
+  }
+
+  const notAr = S.ar.notProve.map(x=>'<li>'+esc(x)+'</li>').join("");
+  const notEn = S.en.notProve.map(x=>'<li>'+esc(x)+'</li>').join("");
+
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>TRACELESS record '+esc(n.local)+'</title>'
+  + '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;color:#111;line-height:1.6}'
+  + 'h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}table.t{border-collapse:collapse;width:100%;font-size:13px}'
+  + 'table.t th,table.t td{border:1px solid #ddd;padding:7px 9px;text-align:start;vertical-align:top}table.t th{background:#f6f7f9;width:32%;font-weight:600}'
+  + 'code{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}figure{margin:12px 0}img{max-width:100%;border:1px solid #ddd;border-radius:8px}'
+  + 'figcaption{font-size:11px;color:#555;word-break:break-all}.note{border:1px solid #e5c07b;background:#fffbf0;padding:12px 14px;border-radius:8px;font-size:13px}'
+  + '.en{direction:ltr;text-align:left;border-top:1px solid #eee;margin-top:28px;padding-top:8px}button{margin:18px 0;padding:9px 16px;font-size:14px;cursor:pointer}'
+  + '@media print{button{display:none}}</style></head><body>'
+  + '<h1>TRACELESS · سجل أدلة / Evidence record</h1>'
+  + '<p style="color:#555;font-size:13px;margin:0 0 16px">اتعمل في المتصفح، وماترفعش على أي سيرفر. / Generated in the browser. Nothing was uploaded to a server.</p>'
+  + '<table class="t">'+rows+'</table>'
+  + files
+  + '<h2>إيه اللي السجل ده بيثبته</h2><p>'+esc(S.ar.proveBody)+'</p>'
+  + '<h2>إيه اللي مابيثبتوش</h2><ul>'+notAr+'</ul>'
+  + '<div class="en"><h2>What this record proves</h2><p>'+esc(S.en.proveBody)+'</p>'
+  + '<h2>What it does not prove</h2><ul>'+notEn+'</ul></div>'
+  + '<div class="note">ده سجل عمله الشخص نفسه على جهازه، ومش شهادة موثقة ولا ختم وقت معتمد. / This is a record the person made on their own device. It is not a notarised certificate or a trusted timestamp.</div>'
+  + '<button onclick="window.print()">طباعة / Print</button>'
+  + '</body></html>';
+}
+
+function downloadPack(){
+  const html = buildPack();
+  const d = new Date();
+  const stamp = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+  const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "traceless-record-"+stamp+".html";
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+render();
+</script>
+</body>
+</html>
