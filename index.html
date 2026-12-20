@@ -605,7 +605,7 @@ function render(){
   h += '<section class="card"><div class="step"><span class="num">2</span><h2>'+esc(t("s2Title"))+'</h2></div>';
   h += '<p class="quiet">'+esc(t("s2Hint"))+'</p>';
   h += '<div class="row"><div><label class="fld" for="url">'+esc(t("urlLabel"))+'</label>'
-     + '<input id="url" type="url" inputmode="url" placeholder="https://..." value="'+esc(state.url)+'"></div>'
+     + '<input id="url" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://..." value="'+esc(state.url)+'"></div>'
      + '<div><label class="fld" for="plat">'+esc(t("platformLabel"))+'</label><select id="plat">'
      + '<option value="">'+esc(t("auto"))+'</option>';
   for(const pl of PLATFORMS){ h += '<option value="'+pl.id+'"'+(state.platform===pl.id?" selected":"")+'>'+esc(pl[L])+'</option>'; }
@@ -708,10 +708,10 @@ function buildPack(){
   let rows = "";
   rows += '<tr><th>الوقت المحلي / Local time</th><td>'+esc(n.local)+' ('+esc(n.offset)+', '+esc(n.tz)+')</td></tr>';
   rows += '<tr><th>UTC</th><td>'+esc(n.utc)+'</td></tr>';
-  rows += '<tr><th>الرابط المسجّل / Recorded link</th><td>'+esc(state.url||"-")+'</td></tr>';
-  rows += '<tr><th>المنصة / Platform</th><td>'+esc(p? p.ar+" / "+p.en : "-")+'</td></tr>';
-  rows += '<tr><th>نوع الحالة / Case</th><td>'+esc(state.caseType? S.ar.cases[state.caseType]+" / "+S.en.cases[state.caseType] : "-")+'</td></tr>';
-  if(route) rows += '<tr><th>مسار الإزالة / Removal route</th><td>'+esc(route.ar)+' · <a href="'+esc(route.url)+'">'+esc(route.url)+'</a></td></tr>';
+  rows += '<tr><th>الرابط المسجّل / Recorded link</th><td><bdi dir="ltr">'+esc(state.url||"-")+'</bdi></td></tr>';
+  rows += '<tr><th>المنصة / Platform</th><td><bdi>'+esc(p? p.ar+" / "+p.en : "-")+'</bdi></td></tr>';
+  rows += '<tr><th>نوع الحالة / Case</th><td><bdi>'+esc(state.caseType? S.ar.cases[state.caseType]+" / "+S.en.cases[state.caseType] : "-")+'</bdi></td></tr>';
+  if(route) rows += '<tr><th>مسار الإزالة / Removal route</th><td><bdi>'+esc(route.ar)+'</bdi> · <a dir="ltr" href="'+esc(route.url)+'">'+esc(route.url)+'</a></td></tr>';
 
   let files = "";
   if(state.files.length){
@@ -764,6 +764,12 @@ function downloadPack(){
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
+
+document.getElementById("langbtn").addEventListener("click", function(){
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  state.copied = false;
+  render();
+});
 
 render();
 </script>
