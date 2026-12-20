@@ -616,7 +616,7 @@ function render(){
   h += '</select></div></div></section>';
 
   h += '<section class="card"><div class="step"><span class="num">3</span><h2>'+esc(t("s3Title"))+'</h2></div>';
-  h += '<p class="quiet">'+esc(t("s3Hint"))+'</p>';
+  if(state.caseType !== "intimate") h += '<p class="quiet">'+esc(t("s3Hint"))+'</p>';
   h += '<div class="row"><div><label class="fld" for="name">'+esc(t("nameLabel"))+'</label><input id="name" type="text" value="'+esc(state.name)+'"></div>'
      + '<div><label class="fld" for="email">'+esc(t("emailLabel"))+'</label><input id="email" type="text" value="'+esc(state.email)+'"></div></div>';
   if(state.caseType === "intimate"){
