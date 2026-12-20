@@ -124,10 +124,11 @@ ar: {
   s3Hint: "ارفع اللقطة أو الملف الأصلي لو معاك. الهاش بيتحسب في المتصفح، والملف نفسه مابيسيبش جهازك.",
   uploadLabel: "اختار ملف أو لقطة",
   noFiles: "مفيش ملفات لسه.",
-  proveTitle: "الحزمة دي بتثبت",
-  proveBody: "إن الملف اللي رفعته كان بالشكل ده بالظبط على الجهاز ده في الوقت المكتوب. الهاش (SHA-256) محسوب في متصفحك، والملف ماترفعش على أي سيرفر. وبتسجّل إنك في الوقت ده كنت شايف اللينك ده.",
+  proveTitle: "الحزمة دي بتسجّل",
+  proveBody: "حاجتين بس: وقت التصدير على جهازك، وبصمة (SHA-256) للملف اللي اختارته. البصمة محسوبة في متصفحك، والملف ماترفعش على أي سيرفر. الوقت المكتوب هو ساعة الجهاز لحظة تكوين الحزمة، والبصمة بتخص الملف اللي انت اخترته، مش المحتوى اللي على المنصة.",
   notProveTitle: "ومش بتثبت",
   notProve: [
+    "إن الوقت المكتوب هو وقت ما المحتوى اتنشر أو اتصوّر. ده وقت تصدير الحزمة على جهازك.",
     "إن الصفحة كانت فعلاً بتعرض المحتوى. احنا مابنفتحش اللينك ومابنعملش نسخة من الصفحة.",
     "إن الملف اللي عندك هو نفسه اللي على المنصة. الهاش بيغطي نسختك انت.",
     "مين اللي نشر المحتوى.",
@@ -151,6 +152,7 @@ ar: {
   minorTitle: "لو المحتوى بتاع حد أقل من 18 سنة",
   minorBody: "استخدم Take It Down من NCMEC. الخدمة دي مخصصة لصور القُصّر ومجانية.",
   minorCta: "افتح Take It Down",
+  intimateNoFile: "التقرير مش محتاج الصورة، وشاشة الملفات مقفولة على المسار ده. المسار ده بيشتغل بالبصمة اللي بتتعمل على جهازك، فلو حطيت الصورة هنا مش هتضيف أي حاجة، ومجرد وجودها في مكان تاني خطر مالوش لازمة.",
   stopPartnerTitle: "مين بيستقبل البصمة؟",
   stopPartnerBody: "شركاء StopNCII المعلنين على موقعهم يوم 20 ديسمبر 2026: X، Bluesky، VivaStreet، F2F، Boxed. يعني المنصات التانية زي إنستجرام وتيك توك لازم تبلّغها من الفورم بتاعها. راجع صفحة الشركاء قبل ما تعتمد على ده، القائمة بتتغير.",
   footline: "ترايسلس شغال كله في متصفحك. مفيش تحليلات، مفيش تتبع، ومفيش أي حاجة بتترفع على سيرفر. اقفل التاب وكل حاجة بتتمسح.",
@@ -180,10 +182,11 @@ en: {
   s3Hint: "Add the screenshot or the original file if you have it. The hash is computed in your browser and the file never leaves your device.",
   uploadLabel: "Choose a file or screenshot",
   noFiles: "No files yet.",
-  proveTitle: "What this pack proves",
-  proveBody: "That the file you uploaded existed in exactly this form on this device at the time recorded. The SHA-256 hash was computed in your browser and the file was never uploaded to a server. It also records that you saw this link at that time.",
+  proveTitle: "What this pack records",
+  proveBody: "Two things only: the export time on your device, and a SHA-256 fingerprint of the file you selected. The fingerprint was computed in your browser and the file was never uploaded to a server. The time recorded is your device clock at the moment the pack was generated, and the fingerprint belongs to the file you selected, not to the content on the platform.",
   notProveTitle: "What it does not prove",
   notProve: [
+    "That the recorded time is when the content was posted or captured. It is the time you exported the pack on your device.",
     "That the page actually showed the content. We do not open the link and we do not capture the page.",
     "That your file is the same file the platform serves. The hash covers your copy.",
     "Who published the content.",
@@ -207,6 +210,7 @@ en: {
   minorTitle: "If the person is under 18",
   minorBody: "Use Take It Down from NCMEC. It is built for images of minors and it is free.",
   minorCta: "Open Take It Down",
+  intimateNoFile: "The report does not need the image, and file selection is closed on this route. This route works on a fingerprint made on your device, so adding the image here adds nothing, and having it in one more place is risk with no benefit.",
   stopPartnerTitle: "Who receives the hash",
   stopPartnerBody: "StopNCII partners listed on their site on 20 December 2026: X, Bluesky, VivaStreet, F2F, Boxed. Other platforms such as Instagram and TikTok have to be reported through their own forms. Check the partners page before relying on this, the list changes.",
   footline: "TRACELESS runs entirely in your browser. No analytics, no tracking, nothing uploaded to a server. Close the tab and it is gone.",
@@ -615,18 +619,22 @@ function render(){
   h += '<p class="quiet">'+esc(t("s3Hint"))+'</p>';
   h += '<div class="row"><div><label class="fld" for="name">'+esc(t("nameLabel"))+'</label><input id="name" type="text" value="'+esc(state.name)+'"></div>'
      + '<div><label class="fld" for="email">'+esc(t("emailLabel"))+'</label><input id="email" type="text" value="'+esc(state.email)+'"></div></div>';
-  h += '<div style="margin-top:14px"><label class="fld" for="files">'+esc(t("uploadLabel"))+'</label>'
-     + '<input id="files" type="file" multiple accept="image/*,video/*,application/pdf"></div>';
-  if(state.files.length){
-    h += '<ul class="filelist">';
-    for(let i=0;i<state.files.length;i++){
-      const f = state.files[i];
-      h += '<li><strong>'+esc(f.name)+'</strong> · '+esc(f.type)+' · '+humanSize(f.size)
-        + '<span class="hash">SHA-256: '+esc(f.hash)+'</span>'
-        + '<button type="button" class="btn ghost small" data-rm="'+i+'" style="margin-top:8px">✕</button></li>';
-    }
-    h += '</ul>';
-  } else { h += '<p class="quiet">'+esc(t("noFiles"))+'</p>'; }
+  if(state.caseType === "intimate"){
+    h += '<div class="notice stop" style="margin-top:14px"><p style="margin:0">'+esc(t("intimateNoFile"))+'</p></div>';
+  } else {
+    h += '<div style="margin-top:14px"><label class="fld" for="files">'+esc(t("uploadLabel"))+'</label>'
+       + '<input id="files" type="file" multiple accept="image/*,video/*,application/pdf"></div>';
+    if(state.files.length){
+      h += '<ul class="filelist">';
+      for(let i=0;i<state.files.length;i++){
+        const f = state.files[i];
+        h += '<li><strong>'+esc(f.name)+'</strong> · '+esc(f.type)+' · '+humanSize(f.size)
+          + '<span class="hash">SHA-256: '+esc(f.hash)+'</span>'
+          + '<button type="button" class="btn ghost small" data-rm="'+i+'" style="margin-top:8px">✕</button></li>';
+      }
+      h += '</ul>';
+    } else { h += '<p class="quiet">'+esc(t("noFiles"))+'</p>'; }
+  }
 
   h += '<div class="notice"><h3>'+esc(t("proveTitle"))+'</h3><p>'+esc(t("proveBody"))+'</p>'
      + '<h3 style="margin-top:12px">'+esc(t("notProveTitle"))+'</h3><ul class="quiet" style="margin:6px 0 0; padding-inline-start:18px">';
@@ -665,7 +673,9 @@ function render(){
 
 function wire(){
   document.querySelectorAll("[data-case]").forEach(b => b.addEventListener("click", () => {
-    state.caseType = b.getAttribute("data-case"); state.tpl = null; render();
+    state.caseType = b.getAttribute("data-case");
+    if(state.caseType === "intimate") state.files = [];
+    state.tpl = null; render();
   }));
   const urlEl = $("#url");
   if(urlEl){
@@ -706,7 +716,7 @@ function buildPack(){
   const p = state.platform ? PLATFORMS.find(x=>x.id===state.platform) : null;
   const route = p ? ROUTES[p.route] : null;
   let rows = "";
-  rows += '<tr><th>الوقت المحلي / Local time</th><td>'+esc(n.local)+' ('+esc(n.offset)+', '+esc(n.tz)+')</td></tr>';
+  rows += '<tr><th>وقت التصدير، ساعة الجهاز / Export time, device clock</th><td>'+esc(n.local)+' ('+esc(n.offset)+', '+esc(n.tz)+')</td></tr>';
   rows += '<tr><th>UTC</th><td>'+esc(n.utc)+'</td></tr>';
   rows += '<tr><th>الرابط المسجّل / Recorded link</th><td><bdi dir="ltr">'+esc(state.url||"-")+'</bdi></td></tr>';
   rows += '<tr><th>المنصة / Platform</th><td><bdi>'+esc(p? p.ar+" / "+p.en : "-")+'</bdi></td></tr>';
@@ -714,19 +724,22 @@ function buildPack(){
   if(route) rows += '<tr><th>مسار الإزالة / Removal route</th><td><bdi>'+esc(route.ar)+'</bdi> · <a dir="ltr" href="'+esc(route.url)+'">'+esc(route.url)+'</a></td></tr>';
 
   let files = "";
-  if(state.files.length){
+  const usable = state.caseType === "intimate" ? [] : state.files;
+  if(usable.length){
     files += '<h2>الملفات / Files</h2><table class="t">';
-    for(const f of state.files){
+    for(const f of usable){
       files += '<tr><th>'+esc(f.name)+'</th><td>'+esc(f.type)+' · '+humanSize(f.size)+'<br><code>SHA-256 '+esc(f.hash)+'</code></td></tr>';
     }
     files += '</table>';
-    const imgs = state.files.filter(f=>f.dataUrl);
+    const imgs = usable.filter(f=>f.dataUrl);
     if(imgs.length){
       files += '<h2>اللقطات المرفقة / Attached captures</h2>';
       for(const f of imgs){ files += '<figure><img src="'+f.dataUrl+'" alt="'+esc(f.name)+'"><figcaption>'+esc(f.name)+' · SHA-256 '+esc(f.hash)+'</figcaption></figure>'; }
     }
   } else {
-    files += '<h2>الملفات / Files</h2><p>مفيش ملفات مرفقة. السجل ده بيغطي الرابط والوقت بس. / No files attached. This record covers the link and the time only.</p>';
+    files += '<h2>الملفات / Files</h2><p>' + (state.caseType === "intimate"
+      ? 'المسار الحميمي بيسجّل الرابط ووقت التصدير بس، ومفيش أي ملف. ده مقصود. / The intimate route records the link and the export time only. No files. That is deliberate.'
+      : 'مفيش ملفات مرفقة. السجل ده بيغطي الرابط والوقت بس. / No files attached. This record covers the link and the time only.') + '</p>';
   }
 
   const notAr = S.ar.notProve.map(x=>'<li>'+esc(x)+'</li>').join("");
@@ -744,9 +757,9 @@ function buildPack(){
   + '<p style="color:#555;font-size:13px;margin:0 0 16px">اتعمل في المتصفح، وماترفعش على أي سيرفر. / Generated in the browser. Nothing was uploaded to a server.</p>'
   + '<table class="t">'+rows+'</table>'
   + files
-  + '<h2>إيه اللي السجل ده بيثبته</h2><p>'+esc(S.ar.proveBody)+'</p>'
-  + '<h2>إيه اللي مابيثبتوش</h2><ul>'+notAr+'</ul>'
-  + '<div class="en"><h2>What this record proves</h2><p>'+esc(S.en.proveBody)+'</p>'
+  + '<h2>إيه اللي السجل ده بيسجّله</h2><p>'+esc(S.ar.proveBody)+'</p>'
+  + '<h2>إيه اللي السجل ده مابيثبتوش</h2><ul>'+notAr+'</ul>'
+  + '<div class="en"><h2>What this record shows</h2><p>'+esc(S.en.proveBody)+'</p>'
   + '<h2>What it does not prove</h2><ul>'+notEn+'</ul></div>'
   + '<div class="note">ده سجل عمله الشخص نفسه على جهازه، ومش شهادة موثقة ولا ختم وقت معتمد. / This is a record the person made on their own device. It is not a notarised certificate or a trusted timestamp.</div>'
   + '<button onclick="window.print()">طباعة / Print</button>'
