@@ -264,7 +264,7 @@ tiktok: {
 },
 x: {
   ar:"إكس (تويتر)", en:"X (Twitter)",
-  url:"https://help.x.com/en/forms",
+  url:"",
   urlLabel:{ar:"نماذج مساعدة إكس", en:"X help forms"},
   verified:"2026-12-20", needsAccount:true, tpl:"privacy",
   steps:{
@@ -642,7 +642,7 @@ function render(){
     h += '<ol class="steps">';
     for(const s of steps) h += '<li>'+esc(s)+'</li>';
     h += '</ol>';
-    h += '<div class="actions"><a class="btn" href="'+esc(route.url)+'" target="_blank" rel="noopener">'+esc(t("openForm"))+'</a>'
+    h += '<div class="actions">' + (route.url ? '<a class="btn" href="'+esc(route.url)+'" target="_blank" rel="noopener">'+esc(t("openForm"))+'</a>' : '')
        + '<span class="tag '+(route.needsAccount?"warn":"ok")+'">'+esc(route.needsAccount?t("needsAccount"):t("noAccount"))+'</span>'
        + '<span class="tag">'+esc(t("verifiedOn"))+': '+esc(route.verified)+'</span></div>';
     h += '<p class="quiet" style="margin-top:10px">'+esc(route.urlLabel[L])+'</p>';
